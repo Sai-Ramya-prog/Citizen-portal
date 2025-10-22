@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.admin-navbar { /* Changed from .navbar to .admin-navbar */
+  background: #1e293b;
+  padding: 15px 30px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border-bottom: 4px solid #ec4899;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-navbar .logo { /* Added .admin-navbar prefix */
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: lowercase;
+  margin: 0;
+  position: relative;
+}
+
+.admin-navbar .logo::after { /* Added .admin-navbar prefix */
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: #ec4899;
+  margin-top: 4px;
+  border-radius: 0;
+}
+
+.admin-navbar .nav-links { /* Added .admin-navbar prefix */
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-navbar .nav-links li { /* Added .admin-navbar prefix */
+  position: relative;
+}
+
+.admin-navbar .nav-links a { /* Added .admin-navbar prefix */
+  text-decoration: none;
+  color: #e2e8f0;
+  padding: 12px 20px;
+  display: block;
+  font-weight: 500;
+  text-transform: lowercase;
+  transition: all 0.3s ease;
+  border-radius: 0;
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-navbar .nav-links a:hover { /* Added .admin-navbar prefix */
+  color: #fff;
+  background: rgba(236, 72, 153, 0.1);
+  transform: translateY(-1px);
+}
+
+.admin-navbar .nav-links a::after { /* Added .admin-navbar prefix */
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #ec4899;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.admin-navbar .nav-links a:hover::after, /* Added .admin-navbar prefix */
+.admin-navbar .nav-links a.active::after { /* Added .admin-navbar prefix */
+  width: 80%;
+}
+
+/* Active link styling */
+.admin-navbar .nav-links a.active { /* Added .admin-navbar prefix */
+  color: #fff;
+  background: rgba(236, 72, 153, 0.15);
+  font-weight: 600;
+}
+
+/* Logout button styling */
+.admin-navbar .logout-btn { /* Added .admin-navbar prefix */
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  text-transform: lowercase;
+  transition: all 0.3s ease;
+  border-radius: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-navbar .logout-btn:hover { /* Added .admin-navbar prefix */
+  background: rgba(239, 68, 68, 0.3);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-navbar { /* Changed from .navbar to .admin-navbar */
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+  
+  .admin-navbar .logo { /* Added .admin-navbar prefix */
+    font-size: 1.3rem;
+  }
+  
+  .admin-navbar .nav-links { /* Added .admin-navbar prefix */
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  
+  .admin-navbar .nav-links a { /* Added .admin-navbar prefix */
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .admin-navbar .logout-btn { /* Added .admin-navbar prefix */
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-navbar { /* Changed from .navbar to .admin-navbar */
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .admin-navbar .nav-links { /* Added .admin-navbar prefix */
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .admin-navbar .nav-links a { /* Added .admin-navbar prefix */
+    padding: 10px 15px;
+  }
+
+  .admin-navbar .logout-btn { /* Added .admin-navbar prefix */
+    padding: 10px 15px;
+  }
+}
+.admin-navbar .logo a {
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-navbar .logo a:hover {
+  color: #fff !important;
+}

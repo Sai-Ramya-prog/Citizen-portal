@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Full viewport background */
+body {
+  background: #f5f5dc !important;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-users-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  background: #f5f5dc;
+  min-height: 100vh;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.admin-users-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  color: #1e293b;
+  font-weight: 700;
+  text-transform: lowercase;
+  text-align: center;
+}
+
+.admin-users-container h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #ec4899;
+  margin: 12px auto 25px;
+  border-radius: 0;
+}
+
+/* Stats Overview */
+.users-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.users-stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 0;
+  border: 4px solid #1e293b;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.users-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.users-stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ec4899;
+  margin-bottom: 8px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.users-stat-label {
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  text-transform: lowercase;
+}
+
+/* Table Container */
+.table-container {
+  background: white;
+  border: 4px solid #1e293b;
+  border-radius: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-users-table th {
+  background: #1e293b;
+  color: white;
+  padding: 20px 25px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: lowercase;
+  border: none;
+  position: relative;
+}
+
+.admin-users-table th::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ec4899;
+}
+
+.admin-users-table td {
+  padding: 20px 25px;
+  border: none;
+  border-bottom: 2px solid #f1f5f9;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.admin-users-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.admin-users-table tbody tr:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* User Role Badge */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: 'Poppins', sans-serif;
+  border: 2px solid;
+}
+
+.role-admin {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fbbf24;
+}
+
+.role-user {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #3b82f6;
+}
+
+.role-moderator {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #10b981;
+}
+
+/* Action Buttons */
+.actions-cell {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: lowercase;
+  border: 2px solid;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-color: transparent;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.delete-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Edit Button */
+.edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: lowercase;
+  border: 2px solid;
+  background: transparent;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.edit-btn:hover {
+  background: #3b82f6;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Delete Modal Styles */
+.delete-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.delete-modal {
+  background: white;
+  border: 4px solid #1e293b;
+  border-radius: 0;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delete-modal-content {
+  padding: 30px;
+}
+
+.delete-modal-content h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  color: #1e293b;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-transform: lowercase;
+}
+
+.delete-modal-content h3::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #ef4444;
+  margin: 8px 0 0 0;
+  border-radius: 0;
+}
+
+.delete-modal-content p {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.delete-modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: lowercase;
+  border: 2px solid;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: #1e293b;
+  color: #1e293b;
+}
+
+.btn-outline:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-color: transparent;
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  padding: 3rem 2rem;
+  background: white;
+  border: 4px solid #1e293b;
+  border-radius: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  background: white;
+  border: 4px solid #1e293b;
+  border-radius: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f1f5f9;
+  border-top: 4px solid #ec4899;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-users-container {
+    padding: 20px 15px;
+  }
+
+  .admin-users-container h2 {
+    font-size: 2rem;
+  }
+
+  .users-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .users-stat-card {
+    padding: 20px;
+  }
+
+  .users-stat-number {
+    font-size: 2rem;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .admin-users-table th,
+  .admin-users-table td {
+    padding: 15px 12px;
+    font-size: 0.9rem;
+  }
+
+  .admin-users-table th {
+    white-space: nowrap;
+  }
+
+  .actions-cell {
+    flex-direction: column;
+    gap: 8px;
+    min-width: 120px;
+  }
+
+  .delete-btn,
+  .edit-btn {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .delete-modal {
+    margin: 20px;
+    max-width: calc(100% - 40px);
+  }
+
+  .delete-modal-content {
+    padding: 25px 20px;
+  }
+
+  .delete-modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
